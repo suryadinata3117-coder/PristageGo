@@ -1,0 +1,447 @@
+/* Prestige Laundry - Mobile First Custom Styles */
+
+:root {
+  --primary: #0284c7;        /* Ocean Sky Blue */
+  --primary-dark: #0369a1;
+  --primary-light: #e0f2fe;
+  --secondary: #0f172a;      /* Deep Slate */
+  --accent: #f59e0b;         /* Amber */
+  --success: #10b981;        /* Emerald */
+  --surface: #ffffff;
+  --background: #f8fafc;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0f172a;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Device Shell Simulator & Fluid Autosize Container */
+.device-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at top right, #1e293b, #0f172a 60%);
+  box-sizing: border-box;
+}
+
+.mobile-frame {
+  width: 100%;
+  max-width: 440px;
+  height: 900px;
+  max-height: 94vh;
+  max-height: 94dvh;
+  background-color: #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* When viewing on real mobile or when toggle full width is active */
+.mobile-frame.full-width {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.mobile-frame.full-width .phone-notch-bar {
+  display: none !important;
+}
+
+/* Phone Status Bar */
+.phone-notch-bar {
+  height: 40px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f172a;
+  z-index: 50;
+  flex-shrink: 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.phone-notch {
+  width: 110px;
+  height: 20px;
+  background-color: #0f172a;
+  border-radius: 12px;
+}
+
+/* App Header Bar */
+#app-header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9;
+  position: relative;
+  z-index: 30;
+}
+
+/* App Content Area */
+.app-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* Custom modern scrollbar */
+.app-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+.app-viewport::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  height: 64px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 0.5rem;
+  z-index: 40;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Modern Mobile UI Enhancements - 17 UI Principles */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+  border-radius: 14px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  min-height: 44px; /* Fitts's Law: Accessible touch target */
+}
+
+.nav-item:active {
+  transform: scale(0.92);
+}
+
+.nav-item.active {
+  color: #0284c7;
+  font-weight: 700;
+}
+
+.nav-item.active i, .nav-item.active svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.4));
+}
+
+/* Center Elevated FAB for Staff Order Baru */
+.nav-fab-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.nav-fab-btn {
+  margin-top: -1.75rem;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -4px rgba(2, 132, 199, 0.55), 0 0 0 4px #ffffff;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+}
+.nav-fab-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 28px -4px rgba(2, 132, 199, 0.65), 0 0 0 4px #ffffff;
+}
+.nav-fab-btn:active {
+  transform: translateY(0) scale(0.94);
+}
+.nav-fab-btn i {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+}
+.nav-fab-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-top: 0.25rem;
+  line-height: 1;
+}
+
+/* Status Stepper with Smooth Progress Glow */
+.stepper-container {
+  position: relative;
+  padding: 0.75rem 0;
+}
+
+.stepper-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.15rem;
+}
+
+.stepper-step:last-child {
+  margin-bottom: 0;
+}
+
+.stepper-line {
+  position: absolute;
+  top: 24px;
+  left: 17px;
+  width: 2px;
+  height: calc(100% + 4px);
+  background-color: #e2e8f0;
+  z-index: 1;
+}
+
+.stepper-step.completed .stepper-line {
+  background: linear-gradient(180deg, #0284c7, #38bdf8);
+}
+
+.stepper-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  z-index: 2;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.stepper-step.completed .stepper-icon {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+}
+
+.stepper-step.current .stepper-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+  animation: pulse-ring 2s infinite;
+}
+
+.stepper-step.ready-pickup.current .stepper-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.35);
+  animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Modal Smooth Scale-in Animation */
+.animate-scale-up {
+  animation: modal-scale-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modal-scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Interactive Card & Button Hover Tactility */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Smooth Focus Rings for Accessibility */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2) !important;
+}
+
+/* Push Notification Banner Toast */
+.push-notification-banner {
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #065f46, #047857);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  animation: slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Thermal Receipt Styling */
+.thermal-receipt {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #fff;
+  color: #111;
+  padding: 1.5rem 1rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.receipt-zigzag {
+  background-image: linear-gradient(135deg, #fff 50%, transparent 50%), linear-gradient(-135deg, #fff 50%, transparent 50%);
+  background-position: top left;
+  background-repeat: repeat-x;
+  background-size: 16px 12px;
+}
+
+/* Water wave animation for washing */
+.water-wave-anim {
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Responsive Autosize adjustments for Tablets and Mobile Phones */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .device-wrapper {
+    padding: 0.75rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .mobile-frame {
+    max-width: 600px;
+    height: 98vh;
+    height: 98dvh;
+    max-height: 98dvh;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5), 0 0 0 6px #1e293b;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-color: #f8fafc;
+  }
+  .device-wrapper {
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: transparent;
+    display: block;
+  }
+  .mobile-frame {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .phone-notch-bar {
+    display: none !important;
+  }
+}
+
+/* Dedicated Print Styles for Thermal Printer & QR Sticker Labels */
+@media print {
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 80mm !important;
+    margin: 0 auto !important;
+    padding: 8px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-family: 'Courier New', Courier, monospace !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
